@@ -168,7 +168,7 @@ class TestPlainTextFormatter:
             assert output.encode() == stream.getvalue()
 
 
-class TerminfoFormatterTest:
+class TestTerminfoFormatter:
     def _test_stream(self, stream, formatter, inputs, output):
         stream.seek(0)
         stream.truncate()
@@ -186,7 +186,7 @@ class TerminfoFormatterTest:
     def test_terminfo(self):
         esc = "\x1b["
         stream = TemporaryFile()
-        f = formatters.TerminfoFormatter(stream, "ansi", True, "ascii")
+        f = formatters.TerminfoFormatter(stream, "ansi", "ascii")
         f.autoline = False
         for inputs, output in (
             ((f.bold, "bold"), (esc, "1m", "bold", esc, "0;10m")),
@@ -224,6 +224,12 @@ class TerminfoFormatterTest:
             self._test_stream(stream, f, inputs, output)
         f.autoline = True
         self._test_stream(stream, f, ("lala",), ("lala", "\n"))
+        self._test_stream(
+            stream, f, (f.fg("red"), "red"), (esc, "31m", "red", esc, "39;49m", "\n")
+        )
+        self._test_stream(
+            stream, f, (f.bold, "bold"), (esc, "1m", "bold", esc, "0;10m", "\n")
+        )
 
     def test_unsupported_term(self):
         stream = TemporaryFile()
@@ -234,7 +240,7 @@ class TerminfoFormatterTest:
     def test_title(self):
         stream = TemporaryFile()
         try:
-            f = formatters.TerminfoFormatter(stream, "xterm+sl", True, "ascii")
+            f = formatters.TerminfoFormatter(stream, "xterm+sl", "ascii")
         except curses.error:
             pytest.skip("xterm+sl not in terminfo db")
         f.title("TITLE")

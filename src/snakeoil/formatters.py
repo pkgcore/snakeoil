@@ -502,7 +502,10 @@ else:
             return self._bg_cache[color]
 
         def write(self, *args, **kwargs):
-            super().write(*args, **kwargs)
+            # the resets go before the newline, or they land at the start of
+            # whatever is written next, which may not be this formatter
+            autoline = kwargs.pop("autoline", self.autoline)
+            super().write(*args, autoline=False, **kwargs)
             try:
                 if self._modes:
                     self.reset(self)
@@ -513,6 +516,8 @@ else:
                 if e.errno == errno.EPIPE:
                     raise StreamClosed(e)
                 raise
+            if autoline:
+                super().write(autoline=True)
 
         def title(self, title: str):  # pyright: ignore[reportIncompatibleMethodOverride]
             """ "Set the title"""
