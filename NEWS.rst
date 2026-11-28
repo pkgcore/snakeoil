@@ -2,7 +2,7 @@
 Release Notes
 =============
 
-snakeoil 0.11.8 (unreleased)
+snakeoil 0.11.8 (2026-11-28)
 ----------------------------
 
 - ``snakeoil.cli.arghparse.CommaSeparatedElements``: reject a value given in
@@ -26,6 +26,10 @@ snakeoil 0.11.8 (unreleased)
 
 - ``snakeoil.klass.util.copy_class_docs`` no longer copies ``__init__``, as
   documented (Arthur Zamarin)
+
+- ``snakeoil.formatters.TerminfoFormatter``: write the color resets before the
+  newline instead of at the start of the next line, which broke GitHub
+  workflow commands printed right after colored output (Rick Farina, #125)
 
 snakeoil 0.11.7 (2026-10-08)
 ----------------------------

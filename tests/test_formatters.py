@@ -240,9 +240,9 @@ class TestTerminfoFormatter:
     def test_title(self):
         stream = TemporaryFile()
         try:
-            f = formatters.TerminfoFormatter(stream, "xterm+sl", "ascii")
+            f = formatters.TerminfoFormatter(stream, "tmux-256color", "ascii")
         except curses.error:
-            pytest.skip("xterm+sl not in terminfo db")
+            pytest.skip("tmux-256color not in terminfo db")
         f.title("TITLE")
         stream.seek(0)
         assert b"\x1b]0;TITLE\x07" == stream.read()
